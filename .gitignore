@@ -1,0 +1,5 @@
+node_modules/
+.env
+database/*.sql
+database/
+database/dbmotors_12_06_2026.sql
