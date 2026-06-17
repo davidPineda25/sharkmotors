@@ -44,7 +44,7 @@
         <h2>Bienvenido</h2>
         <p class="subtitle">Ingresa tus credenciales para continuar</p>
 
-        <form action="../index.php" method="POST">
+        <form action="../../index.php" method="POST">
 
           <!-- Correo -->
           <div class="field-group">
