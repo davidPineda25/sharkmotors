@@ -1,44 +1,48 @@
 <?php
 session_start();
 
-// Conexión a DB
+require_once 'config/connection.php';
+
 $conn = new mysqli("localhost", "root", "", "dbmotors");
 
-$passwords = [
-    1 => 'admin123',
-    2 => 'mecanico123',
-    3 => 'mecanico123',
-    4 => 'visor123',
-    5 => 'admin123',
-];
-
-$mail     = $_POST['mail'];
-$password = $_POST['password'];
-
-foreach ($passwords as $id => $plain) {
-    $hash = password_hash($plain, PASSWORD_BCRYPT);
-    $conn->query("UPDATE users SET password = '$hash' WHERE id = $id");
-    echo "Usuario $id actualizado<br>";
+if ($conn->connect_error) {
+    die("Error de conexión: " . $conn->connect_error);
 }
-// Consulta
-$sql    = "SELECT * FROM users WHERE mail = ?";
-$stmt   = $conn->prepare($sql);
+
+$mail = trim($_POST['mail'] ?? '');
+$password = $_POST['password'] ?? '';
+
+if (empty($mail) || empty($password)) {
+    header("Location: views/login/login.php?error=1");
+    exit();
+}
+
+$sql = "SELECT * FROM users WHERE mail = ?";
+
+$stmt = $conn->prepare($sql);
+
+if (!$stmt) {
+    die("Error SQL: " . $conn->error);
+}
+
 $stmt->bind_param("s", $mail);
 $stmt->execute();
+
 $result = $stmt->get_result();
-$user   = $result->fetch_assoc();
+$user = $result->fetch_assoc();
 
-// Validar contraseña
-if ($user && $password === $user['password'])  {
-    $_SESSION['user'] = $user['name'];
-    $_SESSION['rol']  = $user['rol'];
-    $_SESSION['id']   = $user['id'];
+if ($user && password_verify($password, $user['password'])) {
 
-    // ← Esta línea es la clave
-    header("Location: dashboard.php");
+    $_SESSION['users'] = $user['name'];
+    $_SESSION['rol']   = $user['rol'];
+    $_SESSION['id']    = $user['id'];
+
+    header("Location: views/dashboard/dashboard.php");
     exit();
+
 } else {
-    header("Location: views/login.php?error=1");
+
+    header("Location: views/login/login.php?error=1");
     exit();
 }
 ?>
