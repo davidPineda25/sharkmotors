@@ -39,12 +39,13 @@ $maxAmount  = max(1, (int) $conn->query('SELECT COALESCE(MAX(amount), 1) FROM sp
 
 $pageTitle    = 'Dashboard';
 include '../../includes/icons.php';
-include '../../includes/navbar.php';
+
+include '../../includes/header.php'; 
 ?>
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard — DB Motors</title>
+    <title>Dashboard — Shark Motors</title>
 
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -52,6 +53,11 @@ include '../../includes/navbar.php';
           href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 
     <!-- <link rel="stylesheet" href="../../assets/css/dashboard.css"> -->
+    <?php
+    include '../../includes/navbar.php';
+    // include '../../includes/sidebar.php';
+
+    ?>
 
   <div class="stats-grid">
   <div class="stat-card">
@@ -148,4 +154,7 @@ include '../../includes/navbar.php';
 </head>
 
 
-<?php include '../../includes/footer.php'; ?>
+<?php 
+include '../../includes/footer.php'; 
+
+?>

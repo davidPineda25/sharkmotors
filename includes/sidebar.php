@@ -40,8 +40,8 @@ if (!empty($_SESSION['user_name'])) {
 <aside class="sidebar">
   <link rel="stylesheet" href="/SharkMotors/assets/css/style.css">
   <div class="sidebar-brand">
-    <span class="brand-mark">DB</span>
-    <span class="brand-name">DB Motors</span>
+    <span class="brand-mark">SM</span>
+    <span class="brand-name">Shark Motors</span>
   </div>
 
   <nav class="sidebar-nav">
