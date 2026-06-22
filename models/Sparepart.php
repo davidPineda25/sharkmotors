@@ -11,75 +11,72 @@ class SparePart
 
     public function getAll(): array
     {
-        $sql = "SELECT sp.*, s.name AS supplier_name
-                FROM spareparts sp
-                LEFT JOIN suppliers s ON s.id = sp.supplier_id
-                ORDER BY sp.id DESC";
+        $sql = "SELECT s.*, sup.name AS supplier_name
+                FROM spareparts s
+                LEFT JOIN suppliers sup ON sup.id = s.supplier_id
+                ORDER BY s.id DESC";
 
         return $this->pdo->query($sql)->fetchAll();
     }
 
     public function getById(int $id): ?array
     {
-        $stmt = $this->pdo->prepare("SELECT * FROM spareparts WHERE id = ?");
+        $stmt = $this->pdo->prepare('SELECT * FROM spareparts WHERE id = ?');
         $stmt->execute([$id]);
-
         $row = $stmt->fetch();
 
-        return $row ?: null;
+        return $row !== false ? $row : null;
     }
 
     public function create(array $data): bool
     {
-        $sql = "INSERT INTO spareparts
-                (name, reference, brand, amount, stock_minimum,
-                 price_purchase, price_sale, supplier_id)
+        $sql = 'INSERT INTO spareparts
+                (name, reference, brand, amount, stock_minimum, price_purchase, price_sale, supplier_id)
                 VALUES
-                (:name, :reference, :brand, :amount, :stock_minimum,
-                 :price_purchase, :price_sale, :supplier_id)";
+                (:name, :reference, :brand, :amount, :stock_minimum, :price_purchase, :price_sale, :supplier_id)';
 
-        return $this->pdo->prepare($sql)->execute([
-            ':name' => $data['name'],
-            ':reference' => $data['reference'],
-            ':brand' => $data['brand'],
-            ':amount' => $data['amount'],
-            ':stock_minimum' => $data['stock_minimum'],
+        $stmt = $this->pdo->prepare($sql);
+
+        return $stmt->execute([
+            ':name'           => $data['name'],
+            ':reference'      => $data['reference'] ?: null,
+            ':brand'          => $data['brand'] ?: null,
+            ':amount'         => $data['amount'],
+            ':stock_minimum'  => $data['stock_minimum'],
             ':price_purchase' => $data['price_purchase'],
-            ':price_sale' => $data['price_sale'],
-            ':supplier_id' => $data['supplier_id']
+            ':price_sale'     => $data['price_sale'],
+            ':supplier_id'    => $data['supplier_id'] ?: null,
         ]);
     }
 
     public function update(int $id, array $data): bool
     {
-        $sql = "UPDATE spareparts SET
-                    name = :name,
-                    reference = :reference,
-                    brand = :brand,
-                    amount = :amount,
-                    stock_minimum = :stock_minimum,
-                    price_purchase = :price_purchase,
-                    price_sale = :price_sale,
+        $sql = 'UPDATE spareparts
+                SET name = :name, reference = :reference, brand = :brand,
+                    amount = :amount, stock_minimum = :stock_minimum,
+                    price_purchase = :price_purchase, price_sale = :price_sale,
                     supplier_id = :supplier_id
-                WHERE id = :id";
+                WHERE id = :id';
 
-        return $this->pdo->prepare($sql)->execute([
-            ':name' => $data['name'],
-            ':reference' => $data['reference'],
-            ':brand' => $data['brand'],
-            ':amount' => $data['amount'],
-            ':stock_minimum' => $data['stock_minimum'],
+        $stmt = $this->pdo->prepare($sql);
+
+        return $stmt->execute([
+            ':name'           => $data['name'],
+            ':reference'      => $data['reference'] ?: null,
+            ':brand'          => $data['brand'] ?: null,
+            ':amount'         => $data['amount'],
+            ':stock_minimum'  => $data['stock_minimum'],
             ':price_purchase' => $data['price_purchase'],
-            ':price_sale' => $data['price_sale'],
-            ':supplier_id' => $data['supplier_id'],
-            ':id' => $id
+            ':price_sale'     => $data['price_sale'],
+            ':supplier_id'    => $data['supplier_id'] ?: null,
+            ':id'             => $id,
         ]);
     }
 
     public function delete(int $id): bool
     {
-        return $this->pdo
-            ->prepare("DELETE FROM spareparts WHERE id = ?")
-            ->execute([$id]);
+        $stmt = $this->pdo->prepare('DELETE FROM spareparts WHERE id = ?');
+
+        return $stmt->execute([$id]);
     }
 }
