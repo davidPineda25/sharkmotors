@@ -1,8 +1,4 @@
 <?php
-/**
- * views/suppliers/list.php
- * Listado de proveedores con datos reales de la tabla `suppliers`.
- */
 
 require_once '../../config/connection.php';
 require_once '../../models/Supplier.php';

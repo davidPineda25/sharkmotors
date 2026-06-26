@@ -1,8 +1,4 @@
 <?php
-/**
- * views/employees/list.php
- * Listado de empleados con datos reales de la tabla `employees`.
- */
 
 require_once '../../config/connection.php';
 require_once '../../models/Employee.php';

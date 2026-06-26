@@ -1,8 +1,4 @@
 <?php
-/**
- * views/workorders/delete.php
- * Confirma y ejecuta la eliminación de una orden de trabajo.
- */
 
 require_once '../../config/connection.php';
 require_once '../../models/WorkOrder.php';

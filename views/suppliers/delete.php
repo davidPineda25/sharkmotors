@@ -1,8 +1,4 @@
 <?php
-/**
- * views/suppliers/delete.php
- * Confirma y ejecuta la eliminación de un proveedor.
- */
 
 require_once '../../config/connection.php';
 require_once '../../models/Supplier.php';

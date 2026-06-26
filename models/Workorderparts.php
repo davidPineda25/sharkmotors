@@ -9,9 +9,6 @@ class WorkOrderSparePart
         $this->pdo = $pdo;
     }
 
-    /**
-     * Obtener todos los repuestos asociados a una orden
-     */
     public function getByWorkOrder(int $workOrderId): array
     {
         $sql = "SELECT wsp.*,
@@ -31,9 +28,6 @@ class WorkOrderSparePart
         return $stmt->fetchAll();
     }
 
-    /**
-     * Obtener un registro por id
-     */
     public function getById(int $id): ?array
     {
         $stmt = $this->pdo->prepare(
@@ -45,9 +39,6 @@ class WorkOrderSparePart
         return $stmt->fetch() ?: null;
     }
 
-    /**
-     * Agregar repuesto a una orden
-     */
     public function create(array $data): bool
     {
         $sql = "INSERT INTO workorder_spareparts
@@ -75,9 +66,6 @@ class WorkOrderSparePart
         ]);
     }
 
-    /**
-     * Actualizar cantidad y precio
-     */
     public function update(int $id, array $data): bool
     {
         $sql = "UPDATE workorder_spareparts
@@ -94,9 +82,6 @@ class WorkOrderSparePart
         ]);
     }
 
-    /**
-     * Eliminar un repuesto de la orden
-     */
     public function delete(int $id): bool
     {
         $stmt = $this->pdo->prepare(
@@ -106,9 +91,6 @@ class WorkOrderSparePart
         return $stmt->execute([$id]);
     }
 
-    /**
-     * Eliminar todos los repuestos de una orden
-     */
     public function deleteByWorkOrder(int $workOrderId): bool
     {
         $stmt = $this->pdo->prepare(
@@ -119,9 +101,6 @@ class WorkOrderSparePart
         return $stmt->execute([$workOrderId]);
     }
 
-    /**
-     * Calcular total de repuestos de una orden
-     */
     public function getTotalByWorkOrder(int $workOrderId): float
     {
         $sql = "SELECT COALESCE(SUM(quantity * price),0) total

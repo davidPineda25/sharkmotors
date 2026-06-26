@@ -32,7 +32,6 @@ $statusBadge = [
     'Pendiente'   => 'badge-warning',
 ];
 
-/* ---- Stock de repuestos --------------------------------------------- */
 
 $stockParts = $conn->query('SELECT * FROM spareparts ORDER BY amount ASC LIMIT 5')->fetchAll();
 $maxAmount  = max(1, (int) $conn->query('SELECT COALESCE(MAX(amount), 1) FROM spareparts')->fetchColumn());
@@ -52,11 +51,9 @@ include '../../includes/header.php';
     <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
 
-    <!-- <link rel="stylesheet" href="../../assets/css/dashboard.css"> -->
     <?php
     include '../../includes/navbar.php';
-    // include '../../includes/sidebar.php';
-
+  
     ?>
 
   <div class="stats-grid">

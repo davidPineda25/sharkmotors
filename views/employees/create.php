@@ -1,8 +1,4 @@
 <?php
-/**
- * views/employees/create.php
- * Formulario para registrar un nuevo empleado.
- */
 
 require_once '../../config/connection.php';
 require_once '../../models/Employee.php';

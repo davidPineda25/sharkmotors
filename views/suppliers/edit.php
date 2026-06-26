@@ -1,8 +1,4 @@
 <?php
-/**
- * views/suppliers/edit.php
- * Formulario para editar un proveedor existente.
- */
 
 require_once '../../config/connection.php';
 require_once '../../models/Supplier.php';

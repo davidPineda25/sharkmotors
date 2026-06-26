@@ -1,8 +1,4 @@
 <?php
-/**
- * views/suppliers/create.php
- * Formulario para registrar un nuevo proveedor.
- */
 
 require_once '../../config/connection.php';
 require_once '../../models/Supplier.php';

@@ -1,8 +1,4 @@
 <?php
-/**
- * views/users/edit.php
- * Formulario para editar un usuario existente.
- */
 
 require_once '../../config/connection.php';
 require_once '../../models/User.php';

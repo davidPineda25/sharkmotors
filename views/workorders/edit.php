@@ -1,8 +1,4 @@
 <?php
-/**
- * views/workorders/edit.php
- * Formulario para editar una orden de trabajo existente.
- */
 
 require_once '../../config/connection.php';
 require_once '../../models/WorkOrder.php';

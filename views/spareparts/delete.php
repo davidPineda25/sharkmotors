@@ -1,8 +1,4 @@
 <?php
-/**
- * views/spareparts/delete.php
- * Confirma y ejecuta la eliminación de un repuesto.
- */
 
 require_once '../../config/connection.php';
 require_once '../../models/SparePart.php';

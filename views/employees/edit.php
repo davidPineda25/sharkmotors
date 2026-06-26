@@ -1,8 +1,4 @@
 <?php
-/**
- * views/employees/edit.php
- * Formulario para editar un empleado existente.
- */
 
 require_once '../../config/connection.php';
 require_once '../../models/Employee.php';

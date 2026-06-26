@@ -1,8 +1,4 @@
 <?php
-/**
- * views/users/delete.php
- * Confirma y ejecuta la eliminación de un usuario.
- */
 
 require_once '../../config/connection.php';
 require_once '../../models/User.php';

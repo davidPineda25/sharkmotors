@@ -1,8 +1,4 @@
 <?php
-/**
- * views/workorders/create.php
- * Formulario para registrar una nueva orden de trabajo.
- */
 
 require_once '../../config/connection.php';
 require_once '../../models/WorkOrder.php';

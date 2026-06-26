@@ -1,8 +1,4 @@
 <?php
-/**
- * views/spareparts/create.php
- * Formulario para registrar un nuevo repuesto.
- */
 
 require_once '../../config/connection.php';
 require_once '../../models/SparePart.php';
